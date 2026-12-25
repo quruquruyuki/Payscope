@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Payscope">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>Payscope</title>
+<style>
+:root{
+  --bg:#f4f5f2;--card:#fff;--ink:#17202b;--mu:#6b7380;--line:#e2e5e0;--main:#1f5c4a;--main2:#e6f0ec;
+  --ng:#b3261e;--ng-bg:#fbeceb;--warn:#9a6200;--warn-bg:#fdf3e1;--ok:#1f7a4d;--ok-bg:#e8f4ed;--info:#41658a;--info-bg:#eaf1f8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+input,textarea,select{font:inherit;color:var(--ink);font-size:16px!important}
+.hidden{display:none!important}
+main{max-width:660px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 48px)}
+h1{font-size:24px;margin:0;letter-spacing:.03em}
+h2{font-size:16px;margin:24px 0 10px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+.sub{font-size:12px;color:var(--mu);margin:2px 0 0}
+.link{border:none;background:none;color:var(--mu);font-size:13px;padding:6px 0}
+.back{border:none;background:none;color:var(--main);font-size:15px;padding:6px 0;font-weight:600}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;background:var(--main);color:#fff}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:var(--card);color:var(--main);border:1px solid var(--line);font-weight:600}
+.btn.small{display:inline-block;width:auto;padding:9px 14px;font-size:14px;border-radius:10px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.note{font-size:12px;color:var(--mu);margin:10px 0}
+.danger{color:var(--ng)}
+.empty{text-align:center;color:var(--mu);padding:36px 10px;font-size:14px}
+/* home */
+.year{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:14px 0 4px}
+.year div{font-size:12px;color:var(--mu)}.year b{display:block;font-size:17px;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.item .m{flex:1;min-width:0}.item strong{display:block;font-size:15px}
+.item .net{font-weight:700;font-size:16px;white-space:nowrap}
+.meta{font-size:12px;color:var(--mu);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.ng{background:var(--ng-bg);color:var(--ng)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.info{background:var(--info-bg);color:var(--info)}
+.pill.bonus{background:#f3e9fb;color:#6b3a92}
+.ylabel{font-size:13px;color:var(--mu);margin:18px 0 0;font-weight:700}
+/* new */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--mu)}
+.chip.on{background:var(--main);border-color:var(--main);color:#fff}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.pic{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#e7e9e4}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .x{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(23,32,43,.75);color:#fff}
+/* sheet */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.sh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sh-title{font-size:18px;font-weight:700;line-height:1.4}
+.big{display:flex;align-items:baseline;gap:10px;margin:12px 0 2px;flex-wrap:wrap}
+.big b{font-size:30px;letter-spacing:.01em}
+.delta{font-size:14px;font-weight:700}.delta.up{color:var(--ok)}.delta.down{color:var(--ng)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.trio div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:11px;color:var(--mu)}.trio b{display:block;font-size:15px;color:var(--ink)}
+.ai{margin-top:14px;border-radius:14px;background:var(--main2);padding:12px 14px}
+.ai .hl{font-weight:700;line-height:1.5}
+.pt{margin-top:10px;padding-left:10px;border-left:4px solid var(--info)}
+.pt.alert{border-left-color:var(--ng)}.pt.check{border-left-color:var(--warn)}
+.pt .t{font-weight:700;font-size:14px}.pt .d{font-size:13.5px}
+.ai ul{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+.chk{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:none}
+.chk .ic{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:1px}
+.ic.ok{background:var(--ok-bg);color:var(--ok)}.ic.ng{background:var(--ng-bg);color:var(--ng)}.ic.warn{background:var(--warn-bg);color:var(--warn)}.ic.info{background:var(--info-bg);color:var(--info)}
+.chk .b{flex:1;min-width:0}
+.chk .h{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.chk .h span{font-weight:600;white-space:nowrap;font-size:13px}
+.chk .d{font-size:13px;color:#3d4652;margin-top:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:11px;color:var(--mu);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl td:first-child{white-space:normal}
+.tbl tr.sec td{font-size:11px;color:var(--mu);font-weight:700;background:var(--bg)}
+.tbl tr.tot td{font-weight:700}
+.tbl .chg{font-weight:700}.tbl .chg.up{color:var(--ok)}.tbl .chg.down{color:var(--ng)}
+.tbl .chg.ded.up{color:var(--ng)}.tbl .chg.ded.down{color:var(--ok)}
+.src{font-size:11.5px;color:var(--mu);margin-top:16px;line-height:1.55}
+.src a{color:var(--mu)}
+.warnbox{background:var(--warn-bg);color:#6b4500;border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* edit */
+.ed{display:grid;grid-template-columns:1fr 110px 34px;gap:6px;margin-bottom:6px;align-items:center}
+.ed input,.ed select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:#fff;min-width:0}
+.ed .x{border:none;background:none;color:var(--ng);font-size:18px}
+.ed select{grid-column:1/3;font-size:13px!important;padding:6px 8px;color:var(--mu)}
+.ed .tx{grid-column:3;font-size:11px;color:var(--mu);text-align:center}
+.edgrp{border-bottom:1px dashed var(--line);padding:8px 0}
+.f{display:block;margin:14px 0}
+.f>span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.f input,.f select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card)}
+.f small{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* overlay, toast, auth */
+.overlay{position:fixed;inset:0;background:rgba(244,245,242,.94);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.spin{width:42px;height:42px;border:4px solid var(--line);border-top-color:var(--main);border-radius:50%;animation:sp 1s linear infinite;margin-bottom:16px}
+.spin.s{width:18px;height:18px;border-width:3px;margin:0;display:inline-block;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;transition:.2s;z-index:60;pointer-events:none;max-width:90%}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.auth{max-width:380px;margin:12vh auto 0}
+.auth input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.auth .msg2{font-size:13px;color:var(--ng);min-height:1.4em}
+@media print{
+  body{background:#fff}.noprint,.top,.acts,#tabsE{display:none!important}
+  main{padding:0;max-width:none}.sheet{border:none;padding:0}
+}
+</style>
+<script>["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));</script>
+</head>
+<body>
+<main>
+
+<section id="auth" class="auth hidden">
+  <h1>Payscope</h1>
+  <p class="sub" style="margin-bottom:24px">給与明細を撮ると、計算が合っているかと先月との違いを一枚にまとめます</p>
+  <form id="authForm">
+    <input id="email" type="email" placeholder="メールアドレス" autocomplete="email" required>
+    <input id="password" type="password" placeholder="パスワード" autocomplete="current-password" required minlength="6">
+    <p class="msg2" id="authMsg"></p>
+    <button class="btn" id="authBtn">ログイン</button>
+  </form>
+  <button class="link" id="authSwitch" style="margin-top:12px">はじめての方は新規登録</button>
+</section>
+
+<section id="home" class="hidden">
+  <div class="top">
+    <div><h1>Payscope</h1><p class="sub">給与明細チェック</p></div>
+    <div><button class="link" id="setBtn">設定</button>　<button class="link" id="logout">ログアウト</button></div>
+  </div>
+  <button class="btn" id="newBtn">＋ 明細を撮ってチェック</button>
+  <div id="setupHint"></div>
+  <div id="yearCard"></div>
+  <div id="list"></div>
+</section>
+
+<section id="new" class="hidden">
+  <div class="top"><button class="back" id="newBack">‹ 戻る</button></div>
+  <h2 style="margin-top:0">明細を撮る</h2>
+  <p class="note" style="margin-top:0">明細全体が入るように、明るい場所で真上から。はみ出すときは2〜3枚に分けて撮れます（写真6枚・PDF3つまで）。</p>
+  <div class="chips" id="kinds"></div>
+  <div class="row">
+    <button class="btn ghost" id="camBtn">📷 撮る</button>
+    <button class="btn ghost" id="libBtn">🖼 写真から</button>
+    <button class="btn ghost" id="pdfBtn">📄 PDF</button>
+  </div>
+  <input type="file" id="camIn" accept="image/*" capture="environment" class="hidden">
+  <input type="file" id="libIn" accept="image/*" multiple class="hidden">
+  <input type="file" id="pdfIn" accept="application/pdf" multiple class="hidden">
+  <div class="pics" id="pics"></div>
+  <div id="pdfList"></div>
+  <p class="note">写真・PDFはAIが読むためだけに使い、保存しません。残すのは読み取った項目と金額だけで、ログインしたあなたしか見られません。</p>
+  <button class="btn" id="runBtn" disabled>読み取ってチェックする</button>
+</section>
+
+<section id="detail" class="hidden">
+  <div class="top">
+    <button class="back" id="detBack">‹ 一覧</button>
+    <div><button class="link" id="editBtn">項目を直す</button>　<button class="link danger" id="delBtn">削除</button></div>
+  </div>
+  <div class="sheet" id="sheet"></div>
+  <div class="acts noprint">
+    <button class="btn ghost small" id="printBtn">印刷・PDFに保存</button>
+    <button class="btn ghost small" id="reSumBtn">AIのまとめを作り直す</button>
+  </div>
+</section>
+
+<section id="edit" class="hidden">
+  <div class="top"><button class="back" id="editBack">‹ やめる</button><button class="btn small" id="editSave">保存して計算し直す</button></div>
+  <p class="note" style="margin-top:0">AIの読み取りが違うところを直せます。分類を直すと、計算チェックに使う項目が変わります。</p>
+  <div class="two">
+    <label class="f"><span>支給日</span><input type="date" id="eDate"></label>
+    <label class="f"><span>種類</span><select id="eKind"><option value="salary">給与</option><option value="bonus">賞与</option></select></label>
+  </div>
+  <h2>支給</h2><div id="eEarn"></div><button class="link" id="addEarn">＋ 支給の行を足す</button>
+  <h2>控除</h2><div id="eDed"></div><button class="link" id="addDed">＋ 控除の行を足す</button>
+  <h2>勤怠</h2><div id="eAtt"></div><button class="link" id="addAtt">＋ 勤怠の行を足す</button>
+  <h2>明細に印刷されている合計</h2>
+  <div class="two">
+    <label class="f"><span>総支給額</span><input inputmode="numeric" id="tGross"></label>
+    <label class="f"><span>控除合計</span><input inputmode="numeric" id="tDed"></label>
+    <label class="f"><span>差引支給額</span><input inputmode="numeric" id="tNet"></label>
+    <label class="f"><span>標準報酬月額（あれば）</span><input inputmode="numeric" id="tStd"></label>
+  </div>
+  <label class="f" id="prevAWrap"><span>前月の給与（社会保険料などを引いた後・賞与のとき）</span><input inputmode="numeric" id="tPrevA"><small>前の月の給与明細を読み込んでいれば空でかまいません。</small></label>
+</section>
+
+<section id="settings" class="hidden">
+  <div class="top"><button class="back" id="setBack">‹ 戻る</button><button class="btn small" id="setSave">保存</button></div>
+  <h2 style="margin-top:0">計算に使う設定</h2>
+  <p class="note" style="margin-top:0">わかるところだけで大丈夫です。わからない項目は、明細の数字から推定します。</p>
+  <label class="f"><span>健康保険</span>
+    <select id="sMode"><option value="auto">わからない（明細から推定する）</option><option value="kyokai">協会けんぽ</option><option value="union">健康保険組合（料率を入れる）</option></select>
+    <small>保険証（資格確認書）に書いてある保険者名でわかります。</small></label>
+  <label class="f" id="sPrefWrap"><span>都道府県（協会けんぽの支部）</span><select id="sPref"></select></label>
+  <div id="sUnionWrap">
+    <p class="note">健保組合のホームページにある「被保険者（本人）負担」の料率を％で入れてください。</p>
+    <div class="two">
+      <label class="f"><span>健康保険（本人）%</span><input inputmode="decimal" id="sUH" placeholder="例 4.5"></label>
+      <label class="f"><span>介護保険（本人）%</span><input inputmode="decimal" id="sUC" placeholder="40〜64歳"></label>
+      <label class="f"><span>子ども・子育て支援金（本人）%</span><input inputmode="decimal" id="sUS" placeholder="例 0.115"></label>
+    </div>
+  </div>
+  <label class="f"><span>社会保険料の引き方</span><select id="sCollect"><option value="next">前の月の分を引く（翌月徴収・多くの会社）</option><option value="same">その月の分を引く（当月徴収）</option></select></label>
+  <label class="f"><span>生年月日</span><input type="date" id="sBirth"><small>介護保険料（40〜64歳）の対象になる月を確かめるのに使います。</small></label>
+  <label class="f"><span>源泉控除対象の扶養親族等の数</span><select id="sDep"></select><small>扶養控除等申告書に書いた人数（配偶者を含む。16歳未満の子どもは入りません）。</small></label>
+  <label class="f"><span>雇用保険の事業</span><select id="sEmp"></select></label>
+  <div class="two">
+    <label class="f"><span>標準報酬月額（任意）</span><input inputmode="numeric" id="sStd" placeholder="例 360000"><small>決定通知などでわかれば。</small></label>
+    <label class="f"><span>いつの月分から</span><input type="month" id="sStdFrom"></label>
+  </div>
+  <h2>住民税の年税額（任意）</h2>
+  <p class="note" style="margin-top:0">6月ごろに会社から渡される「特別徴収税額の決定通知書」の年税額を入れると、毎月の住民税をぴったり確かめられます。</p>
+  <div id="sRes"></div>
+</section>
+
+</main>
+
+<div class="overlay hidden" id="overlay"><div class="spin"></div><strong id="ovMsg">読み取り中…</strong><p class="sub" id="ovSub"></p></div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
